@@ -108,4 +108,18 @@ Etymology of the word SonorusOps: sonar + chorus + ops.
 - Run: `docker compose up -d`
 
 ## Patch
+
 - `sudo chown -R 10001:10001 ./jaeger-data`
+
+## Commands
+
+#### prompp
+
+- Reload config:
+    ```bash
+    docker exec sonorusops_prompp curl -X POST http://localhost:9090/-/reload
+    ```
+- Show targets:
+    ```bash
+    docker exec sonorusops_prompp curl -s 'http://localhost:9090/api/v1/targets?state=active' | jq -r '.data.activeTargets[] | [.labels.job, .scrapeUrl, .health, .lastScrape, (.lastError // "-")] | @tsv'
+    ```
